@@ -1,0 +1,52 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDEs
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Node / React
+node_modules/
+dist/
+build/
+coverage/
+npm-debug.log*
+
+# Logs
+*.log
+logs/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local databases and backups
+*.sql.gz
+*.dump
+*.bak
+
+# Python (evaluation scripts)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Temporary files
+.tmp/
+temp/
