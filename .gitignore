@@ -50,3 +50,7 @@ venv/
 # Temporary files
 .tmp/
 temp/
+evaluation/dataset/
+
+# Local database backups
+*.dump

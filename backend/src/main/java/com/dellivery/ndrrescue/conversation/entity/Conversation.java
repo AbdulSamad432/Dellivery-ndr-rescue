@@ -24,6 +24,9 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 @Entity
 @Table(name = "conversations")
 public class Conversation {
@@ -58,6 +61,10 @@ public class Conversation {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private ConversationChannel channel = ConversationChannel.WEB_CHAT;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "context_data", columnDefinition = "jsonb", nullable = false)
+    private ConversationContextData contextData = new ConversationContextData();
 
     @Column(name = "started_at", nullable = false)
     private Instant startedAt;
@@ -134,6 +141,16 @@ public class Conversation {
 
     public void setShipment(Shipment shipment) {
         this.shipment = shipment;
+    }
+
+    public ConversationContextData getContextData() {
+    return contextData;
+    }
+
+    public void setContextData(ConversationContextData contextData) {
+        this.contextData = contextData != null
+            ? contextData
+            : new ConversationContextData();
     }
 
     public NdrEvent getNdrEvent() {
